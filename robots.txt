@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://optimizador-masivo-webp.comparador-de-herramientas-ia-productivida.workers.dev/sitemap.xml

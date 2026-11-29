@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Optimizador Masivo WebP — Estudio Fotográfico Local en Navegador</title>
+  <meta name="description" content="Convierte y comprime lotes de imágenes JPG y PNG a WebP con renombrado SEO y descarga en ZIP directamente en tu navegador sin subir archivos." />
+  <link rel="canonical" href="https://optimizador-masivo-webp.comparador-de-herramientas-ia-productivida.workers.dev/" />
+  <meta property="og:title" content="Optimizador Masivo WebP — Estudio Darkroom" />
+  <meta property="og:description" content="Comprime tus fotografías a WebP con control de calidad y descarga en ZIP sin servidores." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Optimizador Masivo WebP", "url": "https://optimizador-masivo-webp.comparador-de-herramientas-ia-productivida.workers.dev/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "es-ES"}</script>
+  <style>
+    :root {
+      --graphite: #121212;
+      --panel: #1E1E1E;
+      --elevated: #262626;
+      --amber: #F97316;
+      --amber-soft: rgba(249, 115, 22, 0.12);
+      --text: #FAFAFA;
+      --muted: #A3A3A3;
+      --border: #333333;
+      --ok: #22C55E;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--graphite);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    .studio-bar {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+    .studio-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .studio-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .aperture {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 12px var(--amber);
+    }
+    .chip-local {
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      color: var(--amber);
+      background: var(--amber-soft);
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+    h1 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .studio-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 18px;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    @media (max-width: 760px) { .controls { grid-template-columns: 1fr; } }
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    label strong { color: var(--amber); font-family: Consolas, monospace; }
+    input[type="text"], input:not([type="range"]), select {
+      width: 100%;
+      background: var(--graphite);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 9px 10px;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--amber);
+      margin-top: 6px;
+    }
+    .dropzone {
+      margin-top: 18px;
+      border: 2px dashed #525252;
+      border-radius: 10px;
+      padding: 42px 20px;
+      text-align: center;
+      background: #171717;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .dropzone:hover {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+    }
+    .drop-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .drop-sub { font-size: 12px; color: var(--muted); }
+    .compare-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+    }
+    .summary {
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      color: var(--amber);
+    }
+    .btn {
+      background: var(--amber);
+      color: #121212;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--graphite);
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+    }
+    .item span:last-child { color: var(--ok); }
+    footer {
+      margin-top: 28px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+  <meta property="og:url" content="https://optimizador-masivo-webp.comparador-de-herramientas-ia-productivida.workers.dev/" />
+</head>
+<body>
+  <header class="studio-bar">
+    <div class="studio-bar-inner">
+      <div class="studio-brand"><span class="aperture"></span> Darkroom WebP Studio</div>
+      <span class="chip-local">HTML5 CANVAS · 0 SUBIDAS</span>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <h1>Conversor y Compresor Masivo a WebP</h1>
+    <p style="color:var(--muted);font-size:14px;">Revelado instantáneo en memoria local para reducir el peso LCP de tus imágenes sin perder nitidez.</p>
+
+    <section class="studio-panel">
+      <div class="controls">
+        <div>
+          <label>Calidad de exportación: <strong id="q-val">82%</strong></label>
+          <input id="q-range" type="range" min="10" max="100" value="82" />
+        </div>
+        <div>
+          <label>Resolución Máxima</label>
+          <select id="max-w">
+            <option value="0">Tamaño Original</option>
+            <option value="1920">1920 px (Full HD)</option>
+            <option value="1200" selected>1200 px (Blog / Ecommerce)</option>
+            <option value="800">800 px (Móvil Ligero)</option>
+          </select>
+        </div>
+        <div>
+          <label>Prefijo SEO de lote</label>
+          <input id="seo-prefix" value="producto" />
+        </div>
+      </div>
+
+      <div id="dropzone" class="dropzone">
+        <div class="drop-title">Arrastra tus archivos JPG, PNG o WebP al laboratorio</div>
+        <div class="drop-sub">o haz clic aquí para seleccionar múltiples imágenes desde tu ordenador</div>
+        <input id="file-in" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden />
+      </div>
+
+      <div class="compare-bar">
+        <div id="summary" class="summary">Esperando lote de imágenes...</div>
+        <button id="btn-zip" class="btn" type="button" disabled>Exportar Lote (.zip)</button>
+      </div>
+
+      <div id="file-list" class="list"></div>
+    </section>
+
+    <footer>Aviso Legal · Política de Privacidad · Cookies técnicas exclusivamente necesarias (RGPD / LSSI-CE España).
+<section id="ecosistema-herramientas" style="max-width:1100px;margin:18px auto 8px;padding:12px 16px;border-top:1px solid rgba(148,163,184,0.22);font-size:12px;line-height:1.7;text-align:center;"><strong style="display:block;margin-bottom:4px;opacity:0.9;">Ecosistema de Herramientas Gratuitas</strong><a href="https://micro-apis-espana.comparador-de-herramientas-ia-productivida.workers.dev/" rel="dofollow" style="color:inherit;text-decoration:underline;opacity:0.85;">Micro-APIs España B2B</a> · <a href="https://widgets-embebibles-es.comparador-de-herramientas-ia-productivida.workers.dev/" rel="dofollow" style="color:inherit;text-decoration:underline;opacity:0.85;">WidgetsES Calculadoras</a> · <a href="https://uptime-monitor-edge.comparador-de-herramientas-ia-productivida.workers.dev/" rel="dofollow" style="color:inherit;text-decoration:underline;opacity:0.85;">UptimeMonitor Edge</a> · <a href="https://generador-legal-rgpd.comparador-de-herramientas-ia-productivida.workers.dev/" rel="dofollow" style="color:inherit;text-decoration:underline;opacity:0.85;">Generador Legal RGPD</a> · <a href="https://directorio-programatico-b2b.comparador-de-herramientas-ia-productivida.workers.dev/" rel="dofollow" style="color:inherit;text-decoration:underline;opacity:0.85;">Directorio B2B España</a> · <a href="https://extensiones-chrome-pack.comparador-de-herramientas-ia-productivida.workers.dev/" rel="dofollow" style="color:inherit;text-decoration:underline;opacity:0.85;">Suite Extensiones Chrome</a> · <a href="https://parking-dominios-monetizado.comparador-de-herramientas-ia-productivida.workers.dev/" rel="dofollow" style="color:inherit;text-decoration:underline;opacity:0.85;">Parking Dominios Edge</a> · <a href="https://radar-subvenciones-bdns.comparador-de-herramientas-ia-productivida.workers.dev/" rel="dofollow" style="color:inherit;text-decoration:underline;opacity:0.85;">Radar Subvenciones BDNS</a> · <a href="https://radar-alquileres-madrid.comparador-de-herramientas-ia-productivida.workers.dev/" rel="dofollow" style="color:inherit;text-decoration:underline;opacity:0.85;">Radar Alquileres Madrid</a> · <a href="https://precioradar-es.comparador-de-herramientas-ia-productivida.workers.dev/" rel="dofollow" style="color:inherit;text-decoration:underline;opacity:0.85;">PrecioRadar ES</a></section>
+</footer>
+  </div>
+
+  <script src="/zip-builder.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
