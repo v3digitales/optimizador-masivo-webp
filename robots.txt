@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://optimizador-masivo-webp.comparador-de-herramientas-ia-productivida.workers.dev/sitemap.xml
-Disallow: /.env
-Disallow: /.git/
-Disallow: /.dev/
+
+Sitemap: https://v3digitales.github.io/optimizador-masivo-webp/sitemap.xml
